@@ -17,7 +17,7 @@ export default {
   },
 };
 
-const navItems = [
+const customNavItems = [
   { id: 'archive', label: 'Archive', icon: <DashboardIcon /> },
   { id: 'moodboards', label: 'Moodboards', icon: <PhotoLibraryIcon /> },
   { id: 'settings', label: 'Settings', icon: <SettingsIcon /> },
@@ -31,9 +31,9 @@ const Logo = () => (
 
 /**
  * ## Default
- * 
- * 기본 GNB. 로고와 네비게이션 메뉴를 포함합니다.
- * 브레이크포인트(md) 미만에서 햄버거 메뉴로 전환됩니다.
+ *
+ * 기본 GNB. MUTON 로고와 네비게이션이 기본 포함됩니다.
+ * 투명 배경 + absolute 위치가 기본값입니다.
  */
 export const Default = {
   render: () => (
@@ -47,60 +47,12 @@ export const Default = {
         version="1.0"
       />
       <SectionContainer sx={{ py: 0 }}>
-        <GNB
-          logo={<Logo />}
-          navContent={
-            <NavMenu
-              items={navItems}
-              activeId="archive"
-              variant="underline"
-            />
-          }
-        />
-        <Box sx={{ p: 4, bgcolor: 'grey.50', minHeight: 300 }}>
-          <Typography color="text.secondary">
-            브라우저 너비를 줄여서 반응형 전환을 확인하세요.
-          </Typography>
-        </Box>
-      </SectionContainer>
-    </PageContainer>
-  ),
-};
-
-/**
- * ## Transparent Header
- * 
- * 투명 배경의 GNB. 히어로 섹션 위에 오버레이할 때 사용합니다.
- */
-export const Transparent = {
-  render: () => (
-    <PageContainer>
-      <DocumentTitle
-        title="GNB - Transparent"
-        status="Ready"
-        note="투명 배경 + 블러 효과"
-        brandName="Navigation"
-        systemName="GNB"
-        version="1.0"
-      />
-      <SectionContainer sx={{ py: 0 }}>
         <Box sx={{ position: 'relative' }}>
-          <GNB
-            logo={<Logo />}
-            navContent={
-              <NavMenu
-                items={navItems}
-                activeId="archive"
-                variant="underline"
-              />
-            }
-            isTransparent
-            hasBorder={false}
-          />
+          <GNB />
           <Box
             sx={{
               height: 400,
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+              bgcolor: 'grey.800',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -117,8 +69,49 @@ export const Transparent = {
 };
 
 /**
+ * ## Sticky Header
+ *
+ * 고정 헤더 + 불투명 배경. 일반 페이지에서 사용합니다.
+ */
+export const Sticky = {
+  render: () => (
+    <PageContainer>
+      <DocumentTitle
+        title="GNB - Sticky"
+        status="Ready"
+        note="고정 헤더 + 불투명 배경"
+        brandName="Navigation"
+        systemName="GNB"
+        version="1.0"
+      />
+      <SectionContainer sx={{ py: 0 }}>
+        <GNB
+          logo={<Logo />}
+          navContent={
+            <NavMenu
+              items={customNavItems}
+              activeId="archive"
+              variant="underline"
+            />
+          }
+          isSticky
+          isTransparent={false}
+          hasBorder
+          height={64}
+        />
+        <Box sx={{ p: 4, bgcolor: 'grey.50', minHeight: 300 }}>
+          <Typography color="text.secondary">
+            브라우저 너비를 줄여서 반응형 전환을 확인하세요.
+          </Typography>
+        </Box>
+      </SectionContainer>
+    </PageContainer>
+  ),
+};
+
+/**
  * ## With Persistent Elements
- * 
+ *
  * 항상 표시되는 요소(검색바, 프로필 등)와 함께 사용합니다.
  */
 export const WithPersistent = {
@@ -137,11 +130,15 @@ export const WithPersistent = {
           logo={<Logo />}
           navContent={
             <NavMenu
-              items={navItems}
+              items={customNavItems}
               activeId="archive"
               variant="underline"
             />
           }
+          isSticky
+          isTransparent={false}
+          hasBorder
+          height={64}
           persistent={
             <Box
               sx={{
@@ -173,7 +170,7 @@ export const WithPersistent = {
 
 /**
  * ## Custom Breakpoint
- * 
+ *
  * 브레이크포인트를 lg로 변경하여 더 넓은 화면에서 전환합니다.
  */
 export const CustomBreakpoint = {
@@ -192,11 +189,15 @@ export const CustomBreakpoint = {
           logo={<Logo />}
           navContent={
             <NavMenu
-              items={navItems}
+              items={customNavItems}
               activeId="archive"
               variant="underline"
             />
           }
+          isSticky
+          isTransparent={false}
+          hasBorder
+          height={64}
           breakpoint="lg"
         />
         <Box sx={{ p: 4, bgcolor: 'grey.50', minHeight: 300 }}>
@@ -252,16 +253,28 @@ export const Props = {
             </thead>
             <tbody>
               <tr>
+                <td><code>logoText</code></td>
+                <td>string</td>
+                <td>'MUTON'</td>
+                <td>로고 텍스트</td>
+              </tr>
+              <tr>
+                <td><code>navItems</code></td>
+                <td>{'Array<{ label, href }>'}</td>
+                <td>ABOUT, ARCHIVE, LAB, CONTACT</td>
+                <td>네비게이션 아이템 배열</td>
+              </tr>
+              <tr>
                 <td><code>logo</code></td>
                 <td>node</td>
                 <td>-</td>
-                <td>로고 영역 (항상 표시)</td>
+                <td>로고 영역 커스텀 오버라이드</td>
               </tr>
               <tr>
                 <td><code>navContent</code></td>
                 <td>node</td>
                 <td>-</td>
-                <td>네비게이션 콘텐츠 (반응형 전환 대상)</td>
+                <td>네비게이션 콘텐츠 커스텀 오버라이드</td>
               </tr>
               <tr>
                 <td><code>persistent</code></td>
@@ -272,7 +285,7 @@ export const Props = {
               <tr>
                 <td><code>drawerHeader</code></td>
                 <td>node</td>
-                <td>logo</td>
+                <td>MUTON 로고</td>
                 <td>드로어 상단 커스텀 요소</td>
               </tr>
               <tr>
@@ -290,8 +303,8 @@ export const Props = {
               <tr>
                 <td><code>height</code></td>
                 <td>number</td>
-                <td>64</td>
-                <td>헤더 높이 (px)</td>
+                <td>패딩 기반</td>
+                <td>헤더 높이 (px), 미지정 시 패딩 기반</td>
               </tr>
               <tr>
                 <td><code>drawerWidth</code></td>
@@ -302,20 +315,20 @@ export const Props = {
               <tr>
                 <td><code>hasBorder</code></td>
                 <td>boolean</td>
-                <td>true</td>
+                <td>false</td>
                 <td>헤더 하단 보더</td>
               </tr>
               <tr>
                 <td><code>isSticky</code></td>
                 <td>boolean</td>
-                <td>true</td>
-                <td>헤더 고정 여부</td>
+                <td>false</td>
+                <td>헤더 고정 (false면 absolute)</td>
               </tr>
               <tr>
                 <td><code>isTransparent</code></td>
                 <td>boolean</td>
-                <td>false</td>
-                <td>투명 배경 + 블러 효과</td>
+                <td>true</td>
+                <td>투명 배경 (true면 흰색 텍스트)</td>
               </tr>
             </tbody>
           </Box>
@@ -324,4 +337,3 @@ export const Props = {
     </PageContainer>
   ),
 };
-

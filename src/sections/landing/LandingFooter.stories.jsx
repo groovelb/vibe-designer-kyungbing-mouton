@@ -1,7 +1,7 @@
 import { LandingFooter } from './LandingFooter';
 
 export default {
-  title: 'Section/Landing/LandingFooter',
+  title: 'Section/LandingFooter',
   component: LandingFooter,
   tags: ['autodocs'],
   parameters: {

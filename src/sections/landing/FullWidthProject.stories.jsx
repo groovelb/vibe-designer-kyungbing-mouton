@@ -1,7 +1,7 @@
 import { FullWidthProject } from './FullWidthProject';
 
 export default {
-  title: 'Section/Landing/FullWidthProject',
+  title: 'Section/FullWidthProject',
   component: FullWidthProject,
   tags: ['autodocs'],
   parameters: {

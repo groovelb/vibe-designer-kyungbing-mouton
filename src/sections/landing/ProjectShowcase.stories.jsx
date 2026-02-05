@@ -7,7 +7,7 @@ import projectImage2 from '../../assets/content-img/Rectangle 6.png';
 import projectImage3 from '../../assets/content-img/Rectangle 14.png';
 
 export default {
-  title: 'Section/Landing/ProjectShowcase',
+  title: 'Section/ProjectShowcase',
   component: ProjectShowcase,
   tags: ['autodocs'],
   parameters: {

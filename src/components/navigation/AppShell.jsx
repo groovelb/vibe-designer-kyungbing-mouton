@@ -14,6 +14,7 @@ import { GNB } from './GNB';
  * @param {node} headerCollapsible - 모바일에서 드로어로 이동할 요소 [Optional]
  * @param {node} drawerHeader - 드로어 상단 커스텀 요소 [Optional]
  * @param {node} drawerFooter - 드로어 하단 커스텀 요소 [Optional]
+ * @param {node} footer - 푸터 영역 [Optional]
  * @param {node} children - 메인 콘텐츠 영역 [Required]
  * @param {string} breakpoint - 반응형 전환 브레이크포인트 ('sm' | 'md' | 'lg') [Optional, 기본값: 'md']
  * @param {number} headerHeight - 헤더 높이 (px) [Optional, 기본값: 64]
@@ -39,6 +40,7 @@ const AppShell = forwardRef(function AppShell({
   headerCollapsible,
   drawerHeader,
   drawerFooter,
+  footer,
   children,
   breakpoint = 'md',
   headerHeight = 64,
@@ -86,6 +88,9 @@ const AppShell = forwardRef(function AppShell({
       >
         {children}
       </Box>
+
+      {/* Footer */}
+      {footer}
     </Box>
   );
 });

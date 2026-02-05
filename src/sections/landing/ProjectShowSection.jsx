@@ -18,7 +18,8 @@ import { FullWidthProject } from './FullWidthProject';
  * @param {Array} projects - 프로젝트 데이터 배열 [Required]
  * @param {boolean} lastFullWidth - 마지막 프로젝트를 전체 폭으로 표시할지 여부 [Optional, 기본값: false]
  * @param {string} ratio - 분할 비율 [Optional, 기본값: '50:50']
- * @param {number} gap - 프로젝트 간 간격 [Optional, 기본값: 0]
+ * @param {number} gap - 첫 번째 프로젝트 간 간격 (MUI spacing 단위) [Optional, 기본값: 0]
+ * @param {number} gapIncrement - 프로젝트마다 등차적으로 증가하는 간격 (MUI spacing 단위) [Optional, 기본값: 0]
  * @param {object} sx - 추가 스타일 [Optional]
  *
  * Project 객체 구조:
@@ -52,6 +53,7 @@ export function ProjectShowSection({
   lastFullWidth = false,
   ratio = '50:50',
   gap = 0,
+  gapIncrement = 0,
   sx,
 }) {
   if (!projects || projects.length === 0) {
@@ -64,6 +66,15 @@ export function ProjectShowSection({
    */
   const getImagePosition = (index) => {
     return index % 2 === 0 ? 'left' : 'right';
+  };
+
+  /**
+   * 등차적으로 증가하는 간격 계산
+   * index 0 → 0, index 1 → gap, index 2 → gap + gapIncrement, ...
+   */
+  const getItemGap = (index) => {
+    if (index === 0) return 0;
+    return gap + (index - 1) * gapIncrement;
   };
 
   /**
@@ -88,30 +99,33 @@ export function ProjectShowSection({
         ...sx,
       }}
     >
-      <Stack spacing={gap}>
-        {/* 일반 프로젝트 (교차 레이아웃) */}
+      <Stack>
+        {/* 일반 프로젝트 (교차 레이아웃, 등차 간격) */}
         {regularProjects.map((project, index) => (
-          <ProjectShowcase
-            key={project.id || index}
-            image={project.image}
-            title={project.title}
-            year={project.year}
-            projectInfo={project.projectInfo}
-            description={project.description}
-            imagePosition={getImagePosition(index)}
-            ratio={ratio}
-          />
+          <Box key={project.id || index} sx={{ mt: getItemGap(index) }}>
+            <ProjectShowcase
+              image={project.image}
+              title={project.title}
+              year={project.year}
+              projectInfo={project.projectInfo}
+              description={project.description}
+              imagePosition={getImagePosition(index)}
+              ratio={ratio}
+            />
+          </Box>
         ))}
 
-        {/* 마지막 전체 폭 프로젝트 */}
+        {/* 마지막 전체 폭 프로젝트 (등차 간격 이어서 적용) */}
         {fullWidthProjectData && (
-          <FullWidthProject
-            image={fullWidthProjectData.image}
-            title={fullWidthProjectData.title}
-            year={fullWidthProjectData.year}
-            projectInfo={fullWidthProjectData.projectInfo}
-            description={fullWidthProjectData.description}
-          />
+          <Box sx={{ mt: getItemGap(regularProjects.length) }}>
+            <FullWidthProject
+              image={fullWidthProjectData.image}
+              title={fullWidthProjectData.title}
+              year={fullWidthProjectData.year}
+              projectInfo={fullWidthProjectData.projectInfo}
+              description={fullWidthProjectData.description}
+            />
+          </Box>
         )}
       </Stack>
     </Box>

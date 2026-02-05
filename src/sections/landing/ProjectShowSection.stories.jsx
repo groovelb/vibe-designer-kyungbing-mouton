@@ -7,7 +7,7 @@ import projectImage3 from '../../assets/content-img/Rectangle 14.png';
 import projectImage4 from '../../assets/content-img/Backgraund-8.png';
 
 export default {
-  title: 'Section/Landing/ProjectShowSection',
+  title: 'Section/ProjectShowSection',
   component: ProjectShowSection,
   tags: ['autodocs'],
   parameters: {
@@ -28,8 +28,12 @@ export default {
       description: '분할 비율',
     },
     gap: {
-      control: 'number',
-      description: '프로젝트 간 간격',
+      control: { type: 'number', min: 0, max: 20 },
+      description: '첫 번째 프로젝트 간 간격 (MUI spacing 단위)',
+    },
+    gapIncrement: {
+      control: { type: 'number', min: 0, max: 10 },
+      description: '프로젝트마다 등차적으로 증가하는 간격 (MUI spacing 단위)',
     },
   },
 };
@@ -88,7 +92,8 @@ export const Default = {
     projects: sampleProjects.slice(0, 3),
     lastFullWidth: false,
     ratio: '50:50',
-    gap: 0,
+    gap: 6,
+    gapIncrement: 6,
   },
 };
 
@@ -100,7 +105,8 @@ export const WithFullWidthLast = {
     projects: sampleProjects,
     lastFullWidth: true,
     ratio: '50:50',
-    gap: 0,
+    gap: 6,
+    gapIncrement: 6,
   },
 };
 
@@ -112,19 +118,21 @@ export const TwoProjects = {
     projects: sampleProjects.slice(0, 2),
     lastFullWidth: false,
     ratio: '50:50',
-    gap: 0,
+    gap: 6,
+    gapIncrement: 6,
   },
 };
 
 /**
- * 간격 있는 레이아웃
+ * 등차 간격 레이아웃
  */
-export const WithGap = {
+export const WithProgressiveGap = {
   args: {
-    projects: sampleProjects.slice(0, 3),
+    projects: sampleProjects,
     lastFullWidth: false,
     ratio: '50:50',
-    gap: 4,
+    gap: 12,
+    gapIncrement: 12,
   },
 };
 
@@ -136,6 +144,7 @@ export const WideImage = {
     projects: sampleProjects.slice(0, 3),
     lastFullWidth: false,
     ratio: '60:40',
-    gap: 0,
+    gap: 6,
+    gapIncrement: 6,
   },
 };

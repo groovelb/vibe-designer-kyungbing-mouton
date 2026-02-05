@@ -2,7 +2,7 @@ import { ProjectShowcaseTextSection } from './ProjectShowcaseTextSection';
 import Box from '@mui/material/Box';
 
 export default {
-  title: 'Section/Landing/ProjectShowcaseTextSection',
+  title: 'Section/ProjectShowcaseTextSection',
   component: ProjectShowcaseTextSection,
   tags: ['autodocs'],
   parameters: {

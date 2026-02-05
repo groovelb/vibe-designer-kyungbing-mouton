@@ -1,4 +1,9 @@
 import { LandingPage } from './LandingPage';
+import {
+  landingHero,
+  landingProjects,
+  landingFooterContact,
+} from '../data/landing';
 
 export default {
   title: 'Page/LandingPage',
@@ -25,8 +30,16 @@ export default {
 
 /**
  * 기본 랜딩 페이지
- * - 히어로 섹션 + 프로젝트 쇼케이스 (80vh 간격) + 푸터
+ * - 히어로 섹션 + 프로젝트 쇼케이스 + 푸터
  */
 export const Default = {
-  args: {},
+  args: {
+    heroProps: {
+      backgroundImage: landingHero.backgroundImage,
+    },
+    projects: landingProjects,
+    footerProps: {
+      contactInfo: landingFooterContact,
+    },
+  },
 };

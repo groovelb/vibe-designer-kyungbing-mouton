@@ -1,7 +1,7 @@
 import { ArchivePreview } from './ArchivePreview';
 
 export default {
-  title: 'Section/Landing/ArchivePreview',
+  title: 'Section/ArchivePreview',
   component: ArchivePreview,
   tags: ['autodocs'],
   parameters: {
